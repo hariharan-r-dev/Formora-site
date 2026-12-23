@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Site colours. DESIGN.md says where each one is used. */
+@theme {
+  --color-accent: #1d4ed8;
+  --color-ink: #142d6f;
+  --color-soft: #3d4d7c;
+  --color-sky: #a3bdff;
+  --color-cream: #f6f4ef;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
