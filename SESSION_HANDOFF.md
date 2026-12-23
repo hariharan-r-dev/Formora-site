@@ -12,7 +12,7 @@ Then wait for my task, and update SESSION_HANDOFF.md when we finish.
 
 ## Where things stand
 
-A one-page landing site, built and running locally. **Not deployed.** The folder is not a git repository, so nothing is committed.
+A one-page landing site, built and running locally. **Not deployed.** Pushed to https://github.com/hariharan-r-dev/Formora-site.git (branch `main`) on 23 December 2026, as four commits: scaffold, marketing docs and skills, landing page, handoff notes. Later changes need a new commit and push.
 
 - Stack: Next.js 16.5.3, React 19, TypeScript, Tailwind CSS 4, Geist font
 - Run: `npm run dev`, then http://localhost:3000
@@ -114,7 +114,8 @@ The privacy policy must be published before this goes live, because it collects 
 - [ ] Build and publish the trial form above, then embed it in place of the star rating example (and remove "Nothing is saved")
 - [ ] Click through the stars and check the layout on a real phone
 - [ ] Run `npm run build`
-- [ ] Put the folder under git, then deploy
+- [x] Put the folder under git (done 23 December 2026)
+- [ ] Deploy
 - [ ] Add a link preview picture (1200 x 630)
 
 ### Growth
@@ -124,6 +125,10 @@ The privacy policy must be published before this goes live, because it collects 
 - [ ] Decide pricing, once hosting and storage costs are known
 
 ## Known issues
+
+- `next-env.d.ts` is in `.gitignore`, so it isn't in the repo. `next dev` regenerates it.
+- The commits use the git identity Hariharan, harishrajkumar2003@gmail.com, which is now public on the repo.
+- On 23 December 2026 `npx tsc --noEmit` and `npm run lint` passed. `npm run build` is still not re-run.
 
 - The dev server sometimes keeps serving old CSS after `globals.css` changes. Saving the file again with a small edit fixed it.
 - The Problems and Switching Dynamics sections of the marketing context still describe the earlier audience.
