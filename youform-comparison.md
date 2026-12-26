@@ -9,8 +9,8 @@ Researched **17 December 2026**.
   were reviewed by Youform between September and December 2026.
 - Formpey and FormBharat come from their own sites.
 - Formora's side comes from [SESSION_HANDOFF.md](SESSION_HANDOFF.md). It is not live, so it has no
-  users and no price.
-- Formora's column was updated on **19 December 2026**. Competitor figures were not rechecked.
+  users. Its planned price is in `PRICING_PLAN.md`.
+- Formora's column was updated on **19 December 2026**, and its price and free-plan cells on **25 December 2026** (see `PRICING_PLAN.md`). Competitor figures were not rechecked.
 
 ## 1. All tools
 
@@ -18,7 +18,7 @@ Prices are per month unless stated.
 
 | Tool | Free plan | Paid from | Good at | Weak point |
 |---|---|---|---|---|
-| **Formora (ours)** | Not offered yet | No price yet | One question at a time, logic, scoring, video, drop-off stats | No users yet; no email notifications or payments; Google Sheets is the only integration |
+| **Formora (ours)** | Free plan, unlimited responses | Pro planned at $19 ($15 yearly), coming soon, not on sale | One question at a time, logic, scoring, video, drop-off stats | No users yet; no email notifications or payments; Google Sheets is the only integration |
 | Youform | Unlimited responses, 1 user | $29 ($20 yearly) | Generous free plan, many integrations | Payments, branding removal, own domain are paid |
 | Typeform | 10 responses | $39 (100 responses) | Polished design | Expensive, low limits |
 | Google Forms | Free | Not stated | Simple, Google Sheets | Plain look; uploads need Google sign-in |

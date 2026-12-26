@@ -1,7 +1,7 @@
 # Formora: brief for marketing
 
-Written 20 December 2026 from the product's code. It covers what Formora is, what can be said about
-it, and how it looks. Parts marked **Proposal** are suggestions that the owner has not yet decided.
+Written 20 December 2026 from the product's code, last updated 25 December 2026.
+It covers what Formora is, what can be said about it, and how it looks. Parts marked **Proposal** are suggestions that the owner has not yet decided.
 
 ## 1. In short
 
@@ -11,7 +11,7 @@ it, and how it looks. Parts marked **Proposal** are suggestions that the owner h
 | **What it is** | A web app for building forms that ask one question at a time, or grouped into pages, and for collecting and reading the answers. |
 | **Address** | <https://formorahq.vercel.app> |
 | **Stage** | Working first version. No outside users yet. |
-| **Price** | None set. Don't say "free" or "free forever" in public until the owner decides. |
+| **Price** | Free plan with unlimited responses, no card needed. Pro is **coming soon** at a planned $19 a month ($15 a month billed yearly), not on sale yet. Say "free plan", never "free forever". Details in [PRICING_PLAN.md](PRICING_PLAN.md). |
 | **Data** | Database hosted in Mumbai, India. |
 
 ## 2. Who it's for (Proposal)
@@ -34,6 +34,12 @@ classes, events, clubs, workshops and small product businesses. Many use Google 
   audio answers, number, date, single and multiple choice, dropdown, yes/no, ranking, matrix, star
   rating, opinion scale, NPS, slider, file upload, signature, scheduler, multi-question page and
   statement.
+- Choice questions can show a picture on each option, set side by side with a chosen number per row
+  on computers and phones, with or without labels.
+- Add an "Other" option with room to type, shuffle the order of options, and on multiple choice limit
+  how many can be picked.
+- Record or upload a video for a question.
+- People can sign by drawing, typing or uploading an image of their signature.
 - Type straight onto the form; what you see is what people get.
 - Start from blank, from a topic template (job interview, quiz, product review, event registration,
   order request) or from a form you saved as a template.
@@ -45,10 +51,16 @@ classes, events, clubs, workshops and small product businesses. Many use Google 
 - Show, hide or skip questions depending on earlier answers.
 - Scoring, variables and calculations, with a thank-you page that depends on the result.
 - Use an earlier answer inside a later question ("How would you rate your *lamp*?").
+- Send people to a web address at the end, straight away or after asking.
+- Fill hidden fields from the link, for example to see where each response came from.
+- Show a progress bar, a page number, both or neither.
 
 ### Share
 
-- A link, a QR code, social buttons and embed code.
+- A link, a QR code, social buttons and a Copy link button in every header.
+- Embed on a website as a page, a full page, a popup, a slider, a popover or a side tab, or send it in
+  an email. In an email the first question can be answered with one click, and the form opens on the
+  next question.
 - Your own preview picture, title and icon for the link.
 - A closing date, a response limit, one response per browser and a closed message.
 - The form's own buttons and messages in English, Hindi, Tamil, Spanish, French or German (one
@@ -57,6 +69,8 @@ classes, events, clubs, workshops and small product businesses. Many use Google 
 ### Understand
 
 - Views, starts, completion rate and where people dropped off.
+- Optionally save answers after every question, so you can see unfinished responses too (off unless
+  switched on).
 - A summary of each question, a table of responses, file downloads and CSV export.
 - Responses copied to a Google Sheet in the owner's Drive.
 
@@ -106,7 +120,7 @@ headings and buttons. No jargon, hype or exclamation marks.
 - There is **no logo yet**. The app shows the name as text in Geist, semibold.
 - The browser icon is still the web framework's default "N". **Don't use it** anywhere: it's another
   company's mark. A logo and icon are the first design job.
-- Published forms carry a "Powered by **Formora**" badge, which the maker can switch off.
+- Published forms carry a "Powered by **Formora**" badge, which the maker can switch off today. In the plan in [PRICING_PLAN.md](PRICING_PLAN.md), switching it off moves to Pro, and the app must be changed to match before Pro is sold.
 
 ### Colours
 
@@ -176,8 +190,8 @@ Heights are 32px by default, 36px large and 28px small. Labels are 14px, medium 
 
 - One question in the middle of the screen, with a large title.
 - Answer boxes at least 48px tall with 18px text.
-- Choices are full-width rows with a letter key (A, B, C).
-- A progress bar at the top; page changes glide.
+- Choices are rows with a letter key (A, B, C). They can also sit side by side, or be picture cards.
+- A progress bar at the top (or a page number, both or neither); page changes glide.
 - On phones, Back and Next stay at the bottom of the screen.
 
 ### Icons and components

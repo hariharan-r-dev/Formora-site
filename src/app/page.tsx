@@ -1,12 +1,13 @@
-import RatingDemo from "@/components/rating-demo";
+import Link from "next/link";
+import DemoVideo from "@/components/demo-video";
+import { Chat, Endless, FormFill, Mail, Plane, Scale, Signing, Underline } from "@/components/doodles";
+import FeatureSections from "@/components/feature-sections";
+import ShareTabs from "@/components/share-tabs";
+import ReachingPerson from "@/components/reaching-person";
+import SittingPerson from "@/components/sitting-person";
+import { APP_URL, SiteFooter, SiteHeader, outline, primary } from "@/components/site-chrome";
 
-const APP_URL = "https://formorahq.vercel.app";
-
-const button =
-  "inline-flex items-center justify-center rounded-full text-sm font-semibold";
-const primary = `${button} bg-ink text-white hover:bg-ink/90`;
-const outline = `${button} border border-ink bg-transparent hover:bg-ink hover:text-white`;
-
+/* For the hidden "What you can collect" section.
 const uses = [
   {
     title: "Startups: interview calls",
@@ -25,155 +26,69 @@ const uses = [
     text: "Collect student details and documents, and set a closing date for submissions.",
   },
 ];
-
-const included = [
-  "Unlimited responses",
-  "25 kinds of question and screen",
-  "Logic, scoring and calculations",
-  "About two dozen themes and your logo",
-  "Link, QR code and embed code",
-  "Views, completion rate and drop-off",
-  "CSV export and Google Sheets",
-  "Closing date and response limit",
-  "Switch off the Formora badge",
-];
-
-const themes = [
-  { name: "Paper", bg: "#ffffff", text: "#1c1917" },
-  { name: "Midnight", bg: "#0f172a", text: "#f1f5f9" },
-  { name: "Ocean", bg: "#ecfeff", text: "#083344" },
-  { name: "Forest", bg: "#14291f", text: "#ecfdf5" },
-  { name: "Sunset", bg: "#fff7ed", text: "#431407" },
-  { name: "Marigold", bg: "#ffd451", text: "#2a1c00" },
-];
-
-const dropOff = [
-  { label: "Started", value: 100 },
-  { label: "Question 2", value: 84 },
-  { label: "Question 3", value: 71 },
-  { label: "Finished", value: 66 },
-];
-
-function Check() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-4 shrink-0 text-accent"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function Feature({
-  label,
-  title,
-  text,
-  flip,
-  children,
-}: {
-  label: string;
-  title: string;
-  text: string;
-  flip?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-      <div className={flip ? "lg:order-2" : ""}>
-        <p className="flex items-center gap-2 text-sm font-medium text-accent">
-          <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-          {label}
-        </p>
-        <h3 className="mt-4 text-3xl font-semibold tracking-tight text-balance">{title}</h3>
-        <p className="mt-4 max-w-md text-soft">{text}</p>
-        <a href={APP_URL} className={`${outline} mt-6 h-11 px-6`}>
-          Create a form
-        </a>
-      </div>
-      <div
-        className="flex min-h-72 items-center justify-center rounded-3xl bg-sky p-6 sm:p-10"
-        aria-hidden="true"
-      >
-        <div className="w-full max-w-sm rounded-3xl bg-white p-6">
-          {children}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-const navLink = "text-sm font-medium text-ink hover:underline";
+*/
 
 export default function Home() {
   return (
     <>
       <div className="p-2 sm:p-3">
-        <div className="rounded-3xl bg-sky">
-          <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-            <a href="#" className="text-xl font-semibold">
-              Formora
-            </a>
-            <nav aria-label="Page sections" className="hidden gap-7 rounded-full bg-white px-7 py-3 md:flex">
-              <a href="#why" className={navLink}>
-                Why Formora
-              </a>
-              <a href="#uses" className={navLink}>
-                Uses
-              </a>
-              <a href="#free" className={navLink}>
-                Price
-              </a>
-            </nav>
-            <div className="flex items-center gap-4">
-              <a href={APP_URL} className={navLink}>
-                Log in
-              </a>
-              <a href={APP_URL} className={`${primary} h-9 px-4`}>
-                Create a form
-              </a>
-            </div>
-          </header>
+        <div className="rounded-4xl bg-sky lg:min-h-150">
+          <SiteHeader />
 
-          <div className="mx-auto max-w-6xl px-4 pt-12 pb-40 lg:pt-20">
-            <p className="text-sm font-semibold">
-              Forms for startups, freelancers and colleges
-            </p>
-            <div className="mt-4 grid items-end gap-6 lg:grid-cols-[3fr_2fr] lg:gap-16">
-              <h1 className="text-6xl leading-[1.05] font-semibold tracking-tight sm:text-8xl">
+          <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-24 lg:pt-8">
+            <Plane className="top-[12%] left-[41%]" />
+            <Chat className="top-[2%] right-[5%]" />
+            <FormFill className="right-0 bottom-[10%] scale-75 rotate-6 [--doodle-paper:var(--color-sky)]" />
+            <div className="grid items-end gap-6 lg:grid-cols-[3fr_2fr] lg:gap-16">
+              <h1 className="text-5xl leading-[1.05] font-semibold tracking-tight sm:text-7xl">
                 <span className="block">Startups,</span>
                 <span className="block">build on</span>
-                <span className="block">Formora</span>
+                <span className="relative block w-fit pb-2">
+                  Formora
+                  <Underline />
+                </span>
               </h1>
-              <p className="max-w-md text-2xl font-medium lg:pb-2">
+              <p className="max-w-md text-xl font-medium sm:text-2xl lg:pb-1">
                 Free forms with unlimited responses, for interview calls, product feedback and star
                 ratings.
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a href={APP_URL} className={`${primary} h-12 px-7`}>
                 Create your first form
               </a>
-              <p className="text-sm font-medium">Every feature is included</p>
+              <p className="text-sm font-medium">Free plan, no card needed</p>
             </div>
           </div>
         </div>
       </div>
 
       <main>
-        <div id="example" className="mx-auto -mt-32 max-w-3xl -rotate-1 scroll-mt-6 px-5">
-          <RatingDemo />
-          <p className="mt-3 text-center text-sm text-soft">An example question. Nothing is saved.</p>
+        <div className="relative mx-auto -mt-16 max-w-3xl px-5">
+          <p className="-rotate-1 rounded-3xl bg-white px-8 py-14 text-center text-3xl font-semibold tracking-tight text-balance text-ink sm:px-10 sm:py-20 sm:text-4xl">
+            <span className="block">Forms that feel like a conversation.</span>
+            <span className="block">One question, then the next.</span>
+          </p>
+          {/* Placed so the seat (150 of 220 units down) rests on the card's top edge. */}
+          <SittingPerson className="-top-24 right-6 w-32 sm:-top-[8.1rem] sm:right-8 sm:w-44" />
         </div>
 
-        <section id="why" className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
-          <div className="mx-auto max-w-2xl text-center">
+        <section id="demo" aria-labelledby="demo-title" className="relative mx-auto max-w-6xl px-5 pt-14 lg:pt-20">
+          <Signing className="top-16 left-[12%] -rotate-6 text-ink" />
+          <Scale className="top-20 right-[12%] rotate-6 text-ink" />
+          <h2
+            id="demo-title"
+            className="mb-8 text-center text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
+            See how <span className="text-accent">easy it is</span>
+          </h2>
+          <DemoVideo />
+        </section>
+
+        <section id="why" className="mx-auto max-w-6xl px-5 py-14 lg:py-20">
+          <div className="relative mx-auto max-w-2xl text-center">
+            <FormFill className="-top-4 -left-40 -rotate-6" />
+            <Endless className="top-6 -right-40 rotate-6" />
             <h2 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
               Everything you need to <span className="text-accent">ask and follow up</span>
             </h2>
@@ -183,69 +98,14 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-20 space-y-24">
-            <Feature
-              label="Answering"
-              title="Easy to answer"
-              text="One question in the middle of the screen, on phone or computer. Or group questions into pages."
-            >
-              <p className="font-semibold">What is your name?</p>
-              <div className="mt-3 rounded-lg border-2 border-sky px-3 py-3">Meera</div>
-              <div className="mt-3 w-fit rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white">
-                Next
-              </div>
-            </Feature>
-
-            <Feature
-              flip
-              label="Design"
-              title="Looks like yours"
-              text="Pick from about two dozen themes, then add your logo, pictures and video."
-            >
-              <div className="grid grid-cols-3 gap-2">
-                {themes.map((theme) => (
-                  <div
-                    key={theme.name}
-                    className="rounded-lg border border-black/10 px-2 py-5 text-center text-xs font-medium"
-                    style={{ background: theme.bg, color: theme.text }}
-                  >
-                    {theme.name}
-                  </div>
-                ))}
-              </div>
-            </Feature>
-
-            <Feature
-              label="Results"
-              title="Easy to follow up"
-              text="See where people stopped, read a summary of each question and copy responses to a Google Sheet."
-            >
-              <div className="space-y-3 text-sm">
-                {dropOff.map((row) => (
-                  <div key={row.label} className="flex items-center gap-3">
-                    <span className="w-24 text-soft">{row.label}</span>
-                    <div className="h-4 flex-1">
-                      <div
-                        className="h-full rounded-sm bg-accent"
-                        style={{ width: `${row.value}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-                <p className="pt-1 text-xs text-soft">Example figures</p>
-              </div>
-            </Feature>
-          </div>
+          <FeatureSections />
         </section>
 
-        <div className="px-2 pb-2 sm:px-3 sm:pb-3">
-          <div className="relative mx-auto max-w-3xl px-3">
-            <p className="-rotate-1 rounded-3xl bg-ink px-8 py-12 text-3xl font-semibold tracking-tight text-balance text-white sm:px-12 sm:text-4xl">
-              Forms that feel like a conversation. One question, then the next.
-            </p>
-          </div>
+        <ShareTabs />
 
-          <section id="uses" className="mt-16 rounded-3xl bg-white px-5 py-20">
+        <div className="px-2 pb-2 sm:px-3 sm:pb-3">
+          {/* "What you can collect" is hidden for now. Restore the "uses" list above too.
+          <section id="uses" className="mt-10 rounded-3xl bg-white px-5 py-14">
             <div className="mx-auto max-w-6xl">
               <div className="text-center">
                 <h2 className="text-4xl font-semibold tracking-tight">What you can collect</h2>
@@ -253,7 +113,7 @@ export default function Home() {
                   Share each form as a link or QR code, or embed it on your site.
                 </p>
               </div>
-              <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                 {uses.map((use) => (
                   <article key={use.title} className="border-t-2 border-ink pt-4">
                     <h3 className="text-lg font-semibold">{use.title}</h3>
@@ -263,53 +123,69 @@ export default function Home() {
               </div>
             </div>
           </section>
+          */}
         </div>
 
-        <section id="free" className="mx-auto max-w-4xl px-5 py-20 text-center lg:py-28">
-          <h2 className="text-4xl font-semibold tracking-tight">Everything is free</h2>
-          <p className="mt-4 text-soft">Every feature is included.</p>
-          <ul className="mt-10 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">
-            {included.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <Check />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-soft">
-            File uploads are limited to 4 MB each, and each account has a storage limit.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={APP_URL} className={`${primary} h-12 px-7`}>
-              Create your first form
-            </a>
-            <a href="#example" className={`${outline} h-12 px-7`}>
-              Try a form
-            </a>
+        <section id="free" aria-labelledby="free-title" className="px-2 py-14 sm:px-3 lg:py-20">
+          <div className="relative overflow-hidden rounded-4xl bg-sky px-5 pt-14 text-center lg:pt-20">
+            <Mail className="top-14 left-[1%] scale-75 -rotate-6" />
+            <Endless className="top-32 right-[5%] rotate-6" />
+            <h2 id="free-title" className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+              Unlimited responses, free to start
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg font-medium">
+              Ask as many people as you like. The free plan needs no card.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {/* The wrapper keeps the rope tied to the button. The rope runs from the panel's top to the button. */}
+              <span className="relative inline-flex">
+                <ReachingPerson className="right-[calc(100%-14px)] -top-[13.75rem] hidden xl:block" />
+                <a href={APP_URL} className={`${primary} h-12 px-7`}>
+                  Create your first form
+                </a>
+              </span>
+              <Link href="/pricing" className={`${outline} h-12 px-7`}>
+                See Free and Pro
+              </Link>
+            </div>
+            <p className="mt-5 text-sm">
+              Files up to 4 MB each, with a storage limit per account. Pro, at $19 a month, is coming
+              soon.
+            </p>
+
+            {/* Example answers rising out of the panel. Decoration only. */}
+            <div
+              className="mx-auto mt-12 grid max-w-4xl translate-y-4 items-end gap-4 text-left sm:grid-cols-3"
+              aria-hidden="true"
+            >
+              <div className="-rotate-3 rounded-t-3xl bg-white p-6 pb-10">
+                <p className="text-sm font-semibold">How was your visit?</p>
+                <p className="mt-3 text-3xl tracking-wide">★★★★★</p>
+              </div>
+              <div className="rounded-t-3xl bg-white p-6 pb-14">
+                <p className="text-sm font-semibold">Which food would you like?</p>
+                <p className="mt-3 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white">
+                  Vegetarian
+                </p>
+                <p className="mt-2 rounded-lg border-2 border-ink px-4 py-2 text-sm font-medium">Vegan</p>
+              </div>
+              <div className="hidden rotate-3 rounded-t-3xl bg-white p-6 pb-10 sm:block">
+                <p className="text-sm font-semibold">Sign here</p>
+                <svg viewBox="0 0 160 50" className="mt-3 w-full" fill="none">
+                  <path
+                    d="M8 36c12-22 22-30 24-22s-12 32-4 30 18-24 26-22-4 20 6 18 16-18 24-14 0 16 12 12 20-12 30-10 14 4 24-2"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-ink/15">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-lg font-semibold">Formora</p>
-            <p className="mt-1 text-sm text-soft">Forms that feel like a conversation.</p>
-          </div>
-          <nav className="flex gap-6 text-sm font-medium text-soft">
-            <a href="#why" className="hover:text-ink">
-              Why Formora
-            </a>
-            <a href={APP_URL} className="hover:text-ink">
-              Log in
-            </a>
-            <a href={APP_URL} className="hover:text-ink">
-              Create a form
-            </a>
-          </nav>
-          <p className="text-sm text-soft">&copy; 2026 Formora</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

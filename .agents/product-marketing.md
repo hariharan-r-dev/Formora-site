@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v4
-**Last updated:** 2026-12-20
+**Document version:** v5
+**Last updated:** 2026-12-25
 
 Drafted from MARKETING_BRIEF.md. **(Proposal)** marks what the owner has not decided. "Not known yet" means there is no evidence for it, so don't fill it in by guessing.
 
@@ -11,7 +11,7 @@ Drafted from MARKETING_BRIEF.md. **(Proposal)** marks what the owner has not dec
 **Product category:** Online form builder.
 **Product type:** Web app (SaaS), at https://formorahq.vercel.app
 **Stage:** Working first version with no outside users.
-**Business model:** Free. Every feature is included, with unlimited responses (owner's decision, 2026-12-20). A pricing plan may be decided later. File uploads are limited to 4 MB each, with a storage limit per account.
+**Business model:** Free plan with unlimited responses, and a Pro plan coming soon at $19 a month ($15 a month billed yearly), not on sale (owner's decision, 2026-12-25). Pro removes the Formora badge, adds drop-off per question and more storage, with an own domain and a higher video allowance planned. Email on each new response is to be built before launch. File uploads stay at 4 MB each, with a storage limit per account. Details in `PRICING_PLAN.md`.
 
 ## Target Audience
 **Target users:** Startups, freelancers and colleges (owner's decision, 2026-12-20).
@@ -55,7 +55,7 @@ Not known yet. No user conversations have happened.
 ## Customer Language
 No customer quotes yet.
 **Words to use:** Plain words. "You" for the reader. Sentence case.
-**Words to avoid:** free forever, unlimited storage or files, AI-powered, build with AI, secure, compliant, GDPR or DPDP ready, many integrations, jargon, hype, exclamation marks.
+**Words to avoid:** free forever, unlimited forms, unlimited storage, files or video, AI-powered, build with AI, secure, compliant, GDPR or DPDP ready, many integrations, jargon, hype, exclamation marks.
 **Never claim:** payments or fee collection; email, SMS or WhatsApp notifications; Slack, Zapier or webhooks; teams or collaboration; respondents choosing a language; customer numbers, ratings or quotes.
 **Glossary:**
 | Term | Meaning |
@@ -85,6 +85,7 @@ Plain, friendly and direct. Short sentences. Write it "Formora". Colours, type a
 |------|----------|----------|------------|--------|
 
 ## Changelog
+- v5 (2026-12-25): Owner set a free plan with unlimited responses and a coming-soon Pro plan at $19 a month. Site says "unlimited responses" only, not "unlimited forms". Problems and Switching Dynamics still describe the earlier audience.
 - v4 (2026-12-20): Owner widened the audience to startups, freelancers and colleges. Problems and Switching Dynamics still describe the earlier audience.
 - v3 (2026-12-20): Owner retargeted to interview screening; pricing to be decided later. Problems and Switching Dynamics still describe the earlier audience.
 - v2 (2026-12-20): Owner made the product free with unlimited responses and confirmed "create a form" as the main action. MARKETING_BRIEF.md still says no price is set.
