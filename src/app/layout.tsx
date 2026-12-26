@@ -8,6 +8,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  // Proves to Google Search Console that we own the site. Keep it there.
+  verification: { google: "5adzQ_6SlbXoCS1xANhEgrwP9x-HTOH4Y_-fFwHDvAg" },
   title: "Formora: free forms with unlimited responses",
   description:
     "Free forms for startups, freelancers and colleges. Screen candidates, collect product feedback or ask for a star rating, with unlimited responses.",
