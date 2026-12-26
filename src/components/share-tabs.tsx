@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ThrowingPerson } from "@/components/doodle-people";
+import DotLoader from "@/components/dot-loader";
 import { Plane, Underline } from "@/components/doodles";
 import { APP_URL, outline } from "@/components/site-chrome";
 
@@ -154,14 +155,18 @@ function ExampleWindow({ tab }: { tab: Tab }) {
       </div>
       {tab.id === "embed" && tab.formUrl ? (
         // The top 16px is cut off to hide the form's progress strip and rounded corners.
-        <div className="overflow-hidden">
+        <div className="relative overflow-hidden">
+          {/* Shows until the form paints over it. */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <DotLoader />
+          </div>
           <iframe
             key={tab.id}
             src={tab.formUrl}
             title={`Try a Formora form: ${tab.tab}`}
             allow="camera; microphone"
             loading="lazy"
-            className="-mt-4 block h-140 w-full border-0 md:h-104"
+            className="relative -mt-4 block h-140 w-full border-0 md:h-104"
           />
         </div>
       ) : (

@@ -11,8 +11,6 @@ export const metadata: Metadata = {
   title: "Formora: free forms with unlimited responses",
   description:
     "Free forms for startups, freelancers and colleges. Screen candidates, collect product feedback or ask for a star rating, with unlimited responses.",
-  // There is no logo yet, so the page ships without a browser icon.
-  icons: { icon: "data:," },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

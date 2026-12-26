@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/logo";
 import { LyingPerson } from "@/components/doodle-people";
 
 export const APP_URL = "https://formorahq.vercel.app";
@@ -34,7 +35,7 @@ export function SiteHeader() {
   return (
     <header className="flex items-center justify-between gap-3 px-4 py-5 md:px-12">
       <Link href="/" className="text-xl font-semibold">
-        Formora
+        <Logo />
       </Link>
       <nav aria-label="Main" className="hidden h-11 items-center gap-7 rounded-full bg-white px-7 md:flex">
         <Link href="/#why" className={menuLink}>
@@ -68,7 +69,9 @@ export function SiteFooter() {
         {/* Lies on the footer's top line, facing into the page. */}
         <LyingPerson className="right-6 -top-[7.6rem] -scale-x-100" />
         <div>
-          <p className="text-lg font-semibold">Formora</p>
+          <p className="text-lg font-semibold">
+            <Logo />
+          </p>
           <p className="mt-1 text-sm text-soft">Forms that feel like a conversation.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-soft">

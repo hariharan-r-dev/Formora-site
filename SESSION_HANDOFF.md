@@ -175,7 +175,7 @@ The privacy policy must be published before the site goes live with this form, b
 - [ ] Add password reset to the app
 - [ ] Choose a hosting plan that allows your use. Vercel's free plan doesn't allow commercial use
 - [ ] Decide the name, buy a domain and clear the trademark
-- [ ] Make a logo and browser icon
+- [x] Logo and tab icon chosen: a 3x3 dot grid spelling F, in `logo.tsx` and `app/icon.svg`. The user chose the "picking" loader (`dot-loader.tsx`, behind the website embed). `brand/` holds the logo PNGs and the loader to copy into the app. Used in the app too
 
 ### Site
 
