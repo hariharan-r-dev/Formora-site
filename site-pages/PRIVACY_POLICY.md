@@ -23,6 +23,11 @@ the person or organisation who sent it to you. You can also write to us and we w
 - How you heard about Formora.
 - The forms, templates, images and videos you create or upload.
 
+## What we collect if you join the waitlist
+
+Your name, email address, company name if you give it, and your answers. We use them only to
+contact you about Formora and to plan what to build. Write to us to have them deleted.
+
 ## What we collect from respondents
 
 - The answers you give, including any files, signatures, recordings and booked times. What this
@@ -63,6 +68,11 @@ including the Limited Use requirements. We don't sell this data, use it for adve
 train AI models. We don't let people read it, unless you ask us to for support, it is needed for
 security, or the law requires it.
 
+We store your name, email address and profile picture from Google with your account, in our
+database. We don't share Google data with anyone, except the services listed below that run Formora
+for us, or where the law requires it. We keep it until your account is deleted. Disconnecting a
+sheet deletes the stored access key for it.
+
 You can disconnect a sheet on the form's Integrate page, or remove Formora's access in your
 [Google account](https://myaccount.google.com/permissions). Rows already copied stay in your Drive
 until you delete them.
@@ -89,7 +99,7 @@ data when the law requires it.
 ## Your choices
 
 You can ask to see, correct or delete your personal data, or withdraw your consent, by writing to
-hariharanr.office@gmail.com. We will reply within 30 days. If you have a complaint, write to the same address
+harishrajkumar2003@gmail.com. We will reply within 30 days. If you have a complaint, write to the same address
 for Hariharan R. You may also have the right to complain to the data protection
 authority where you live.
 
@@ -105,4 +115,4 @@ owners before they take effect.
 
 ## Contact
 
-Hariharan R, Chennai, hariharanr.office@gmail.com
+Hariharan R, Chennai, harishrajkumar2003@gmail.com

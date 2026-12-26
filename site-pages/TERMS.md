@@ -86,4 +86,4 @@ you another right.
 
 ## Contact
 
-Hariharan R, hariharanr.office@gmail.com
+Hariharan R, harishrajkumar2003@gmail.com

@@ -77,8 +77,9 @@ export function PeekingPerson({ className }: Props) {
       {/* The sign. */}
       <path d="M142 100V56" />
       <path d="M110 14c22-3 44-2 66 0 2 14 2 28 0 42-22 2-44 2-66 0-2-14-2-28 0-42z" fill="#ffffff" />
-      <text x="143" y="43" textAnchor="middle" fontSize="23" fontWeight="700" fill="var(--color-ink)" stroke="none">
-        Soon
+      <text x="143" textAnchor="middle" fontSize="17" fontWeight="700" fill="var(--color-ink)" stroke="none">
+        <tspan x="143" y="32">Waitlist</tspan>
+        <tspan x="143" y="51">open</tspan>
       </text>
       <path d="M91 92c14 2 28-2 45-12M94 101c18 1 34-4 49-13" />
       <path d="M135 80c-1-9 14-12 15-3s-7 13-13 9" />

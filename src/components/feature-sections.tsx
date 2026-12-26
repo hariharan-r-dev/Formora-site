@@ -1,6 +1,7 @@
 import { Paint, Results } from "@/components/doodles";
 import ThemePreview from "@/components/theme-preview";
-import { APP_URL, Check, outline } from "@/components/site-chrome";
+import { Check, outline } from "@/components/site-chrome";
+import Waitlist from "@/components/waitlist";
 
 // The 25 kinds of question and screen in the app. Payment is left out: it is not built.
 const questionTypes = [
@@ -84,9 +85,7 @@ function Copy({ title, text, points, aside }: CopyProps) {
           ))}
         </ul>
       )}
-      <a href={APP_URL} className={`${outline} mt-6 h-11 px-6`}>
-        Create a form
-      </a>
+      <Waitlist className={`${outline} mt-6 h-11 px-6`} />
     </div>
   );
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PeekingPerson } from "@/components/doodle-people";
 import { Branch, Chat, Endless, FormFill, Mail, Plane, Results, Underline } from "@/components/doodles";
-import { APP_URL, SiteFooter, SiteHeader, outline, primary } from "@/components/site-chrome";
+import { SiteFooter, SiteHeader, outline, primary } from "@/components/site-chrome";
+import Waitlist from "@/components/waitlist";
 
 export const metadata: Metadata = {
   title: "Formora price: free plan with unlimited responses, and Pro",
   description:
-    "Start free with unlimited responses, logic, scoring and signatures. Pro at $19 a month adds your own branding and drop-off per question. Pro is coming soon.",
+    "Start free with unlimited responses, logic, scoring and signatures. Pro at $15 a month adds your own branding and drop-off per question. Pro is coming soon.",
 };
 
 const free = [
@@ -167,17 +168,15 @@ export default function Pricing() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-2xl font-medium">
-              Unlimited responses on the free plan. Pro, at $19 a month, is coming soon.
+              Unlimited responses on the free plan. Pro, at $15 a month, is coming soon.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={APP_URL} className={`${primary} h-12 px-7`}>
-                Create your first form
-              </a>
+              <Waitlist field />
               <a href="#compare" className={`${outline} h-12 px-7`}>
                 See what is included
               </a>
             </div>
-            <p className="mt-4 text-sm font-medium">No card needed.</p>
+            <p className="mt-4 text-sm font-medium">Early access. Nothing to pay now.</p>
           </div>
         </div>
       </div>
@@ -193,9 +192,7 @@ export default function Pricing() {
               <p className="mt-2 text-soft">Everything you need to ask and follow up.</p>
               <p className="mt-6 text-5xl font-semibold tracking-tight">$0</p>
               <p className="mt-1 text-sm text-soft">No card needed.</p>
-              <a href={APP_URL} className={`${primary} mt-6 h-12 w-full`}>
-                Create a form
-              </a>
+              <Waitlist className={`${primary} mt-6 h-12 w-full`} />
               <ul className="mt-8 space-y-3">
                 {free.map((item) => (
                   <li key={item} className="flex items-center gap-2">
@@ -216,17 +213,12 @@ export default function Pricing() {
               </div>
               <p className="mt-2 text-soft">Your brand, and more room.</p>
               <p className="mt-6 text-5xl font-semibold tracking-tight">
-                $19<span className="text-lg font-medium text-soft"> / month</span>
+                $15<span className="text-lg font-medium text-soft"> / month</span>
               </p>
               <p className="mt-1 text-sm text-soft">
-                Or $15 a month, billed yearly ($180). Planned price, not on sale yet.
+                Planned price, not on sale yet.
               </p>
-              <span
-                aria-disabled="true"
-                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full border border-ink/30 text-sm font-semibold text-soft"
-              >
-                Not available yet
-              </span>
+              <Waitlist className={`${outline} mt-6 h-12 w-full`} />
               <p className="mt-8 font-medium">Everything in Free, plus:</p>
               <ul className="mt-3 space-y-3">
                 {pro.map((item) => (
@@ -326,12 +318,7 @@ export default function Pricing() {
             <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               Your first form is free. Upgrade when you need more.
             </h2>
-            <a
-              href={APP_URL}
-              className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-ink hover:bg-sky"
-            >
-              Create your first form
-            </a>
+            <Waitlist className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-ink hover:bg-sky" />
           </div>
         </section>
       </main>

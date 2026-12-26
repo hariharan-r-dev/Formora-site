@@ -5,7 +5,8 @@ import FeatureSections from "@/components/feature-sections";
 import ShareTabs from "@/components/share-tabs";
 import ReachingPerson from "@/components/reaching-person";
 import SittingPerson from "@/components/sitting-person";
-import { APP_URL, SiteFooter, SiteHeader, outline, primary } from "@/components/site-chrome";
+import { SiteFooter, SiteHeader, outline, primary } from "@/components/site-chrome";
+import Waitlist from "@/components/waitlist";
 
 /* For the hidden "What you can collect" section.
 const uses = [
@@ -41,8 +42,8 @@ export default function Home() {
             <FormFill className="right-0 bottom-[10%] scale-75 rotate-6 [--doodle-paper:var(--color-sky)]" />
             <div className="grid items-end gap-6 lg:grid-cols-[3fr_2fr] lg:gap-16">
               <h1 className="text-5xl leading-[1.05] font-semibold tracking-tight sm:text-7xl">
-                <span className="block">Startups,</span>
-                <span className="block">build on</span>
+                <span className="block">Everyone,</span>
+                <span className="block">ask with</span>
                 <span className="relative block w-fit pb-2">
                   Formora
                   <Underline />
@@ -53,11 +54,9 @@ export default function Home() {
                 ratings.
               </p>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <a href={APP_URL} className={`${primary} h-12 px-7`}>
-                Create your first form
-              </a>
-              <p className="text-sm font-medium">Free plan, no card needed</p>
+            <div className="mt-6 flex flex-col items-start gap-2">
+              <Waitlist field />
+              <p className="px-4 text-sm font-medium">Early access. Nothing to pay now.</p>
             </div>
           </div>
         </div>
@@ -140,16 +139,14 @@ export default function Home() {
               {/* The wrapper keeps the rope tied to the button. The rope runs from the panel's top to the button. */}
               <span className="relative inline-flex">
                 <ReachingPerson className="right-[calc(100%-14px)] -top-[13.75rem] hidden xl:block" />
-                <a href={APP_URL} className={`${primary} h-12 px-7`}>
-                  Create your first form
-                </a>
+                <Waitlist className={`${primary} h-12 px-7`} />
               </span>
               <Link href="/pricing" className={`${outline} h-12 px-7`}>
                 See Free and Pro
               </Link>
             </div>
             <p className="mt-5 text-sm">
-              Files up to 4 MB each, with a storage limit per account. Pro, at $19 a month, is coming
+              Files up to 4 MB each, with a storage limit per account. Pro, at $15 a month, is coming
               soon.
             </p>
 

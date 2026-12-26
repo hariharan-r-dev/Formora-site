@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/logo";
 import { LyingPerson } from "@/components/doodle-people";
+import Waitlist from "@/components/waitlist";
 
 export const APP_URL = "https://formorahq.vercel.app";
 
@@ -10,9 +11,8 @@ const button =
 export const primary = `${button} bg-ink text-white hover:bg-[color-mix(in_srgb,var(--color-ink),black_20%)]`;
 export const outline = `${button} border border-ink bg-transparent hover:bg-ink hover:text-white`;
 
-// Menu links turn the hover colour (#3461D6) on hover. "Log in" underlines.
+// Menu links turn the hover colour (#3461D6) on hover.
 const menuLink = "text-base font-medium text-ink transition-colors hover:text-hover";
-const navLink = "text-base font-medium text-ink hover:underline";
 
 export function Check() {
   return (
@@ -51,12 +51,7 @@ export function SiteHeader() {
         </Link>
       </nav>
       <div className="flex items-center gap-4">
-        <a href={APP_URL} className={navLink}>
-          Log in
-        </a>
-        <a href={APP_URL} className={`${primary} h-9 px-4`}>
-          Create a form
-        </a>
+        <Waitlist className={`${primary} h-9 px-4`} />
       </div>
     </header>
   );
@@ -90,12 +85,7 @@ export function SiteFooter() {
           <Link href="/terms" className="hover:text-ink">
             Terms
           </Link>
-          <a href={APP_URL} className="hover:text-ink">
-            Log in
-          </a>
-          <a href={APP_URL} className="hover:text-ink">
-            Create a form
-          </a>
+          <Waitlist className="hover:text-ink" />
         </nav>
         <p className="text-sm text-soft">&copy; 2026 Formora</p>
       </div>

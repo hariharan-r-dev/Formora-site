@@ -6,6 +6,7 @@ import { ThrowingPerson } from "@/components/doodle-people";
 import DotLoader from "@/components/dot-loader";
 import { Plane, Underline } from "@/components/doodles";
 import { APP_URL, outline } from "@/components/site-chrome";
+import Waitlist from "@/components/waitlist";
 
 // A published form in the Formora app, embedded as a working example.
 const TRY_FORM_URL = `${APP_URL}/f/713a6f08-46ab-4e48-bd00-92eba6f4fb3c`;
@@ -318,9 +319,7 @@ export default function ShareTabs() {
         <div>
           <h3 className="text-3xl font-semibold tracking-tight text-balance">{current.title}</h3>
           <p className="mt-4 max-w-[388px] text-soft">{current.text}</p>
-          <a href={APP_URL} className={`${outline} mt-6 h-11 px-6`}>
-            Create a form
-          </a>
+          <Waitlist className={`${outline} mt-6 h-11 px-6`} />
         </div>
         <ExampleWindow tab={current} />
       </div>

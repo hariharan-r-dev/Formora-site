@@ -18,7 +18,7 @@ No. Formora runs in your browser, and you type your questions straight onto the 
 
 ### How do I sign up?
 
-With your email and a password, or with your Google account.
+Formora is in early access. Select **Join waitlist**, and we will write to you.
 
 ## Price and limits
 
@@ -33,7 +33,7 @@ file storage. An own domain and a higher video allowance are planned.
 
 ### When can I buy Pro?
 
-Not yet. Pro is coming soon, at a planned price of $19 a month. The price may change before launch.
+Not yet. Pro is coming soon, at a planned price of $15 a month. The price may change before launch.
 
 ### Are there any limits?
 
