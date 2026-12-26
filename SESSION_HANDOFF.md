@@ -17,7 +17,7 @@ A marketing site (home, `/pricing`, `/faq`, `/privacy` and `/terms`), built and 
 - Stack: Next.js 16.5.3, React 19, TypeScript, Tailwind CSS 4, Geist font
 - Run: `npm run dev`. It uses http://localhost:3000, or 3001 when the app is already running on 3000
 - Check: on 26 December 2026, after the last change, `npm run lint`, `npx tsc --noEmit` and `npm run build` passed.
-- **Branch `site-pages-and-drawings` (26 December 2026):** holds everything since the five commits above, committed and pushed. It is not merged into `main` yet.
+- **Pushed (26 December 2026):** everything is on `main`, merged from the branch `site-pages-and-drawings`. The site is still not deployed.
 - Read `AGENTS.md` before writing code: this Next.js version differs from older ones.
 
 ## Files
@@ -180,7 +180,7 @@ The privacy policy must be published before the site goes live with this form, b
 ### Site
 
 - [ ] Change "Your first form is free" on `/pricing`: it can read as if a second form costs money
-- [ ] Check the home page and `/pricing` on a phone and at 1024px (only desktop screenshots were checked), then commit and push
+- [ ] Check the home page and `/pricing` on a phone and at 1024px (only desktop screenshots were checked), then commit and push any fixes
 - [ ] Click-test the popup, email number links, Copy button, video buttons and theme circles
 - [ ] Re-record or edit the demo video (see Demo video)
 - [ ] Confirm the yearly Pro price ($15 a month is only a suggestion) and update the site if it changes
