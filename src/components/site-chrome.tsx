@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/logo";
+import MobileMenu from "@/components/mobile-menu";
 import { LyingPerson } from "@/components/doodle-people";
 import Waitlist from "@/components/waitlist";
 
@@ -33,7 +34,7 @@ export function Check() {
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between gap-3 px-4 py-5 md:px-12">
+    <header className="relative flex items-center justify-between gap-3 px-4 py-5 md:px-12">
       <Link href="/" className="text-xl font-semibold">
         <Logo />
       </Link>
@@ -52,6 +53,7 @@ export function SiteHeader() {
       </nav>
       <div className="flex items-center gap-4">
         <Waitlist className={`${primary} h-9 px-4`} />
+        <MobileMenu />
       </div>
     </header>
   );
@@ -89,7 +91,6 @@ export function SiteFooter() {
         </nav>
         <p className="text-sm text-soft">&copy; 2026 Formora</p>
       </div>
-      <Waitlist sideTab />
     </footer>
   );
 }

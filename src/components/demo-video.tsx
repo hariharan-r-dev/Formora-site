@@ -61,24 +61,23 @@ export default function DemoVideo() {
           aria-label="How to make a form in Formora: start from a template, add questions, pick a theme, share it and read the answers."
           className="block aspect-video w-full cursor-pointer"
         />
-        {/* On phones the button sits in the middle, over a plain cover: the poster's words are
-            too small to read there, and the button would cross them. */}
+        {/* The button sits in the bottom right corner, clear of the poster's words. */}
         {!started && (
           <button
             type="button"
             onClick={toggle}
             aria-label="Play the demo video"
-            className="group absolute inset-0 flex cursor-pointer items-center justify-center bg-sky sm:items-end sm:bg-transparent sm:pb-[6%]"
+            className="group absolute inset-0 flex cursor-pointer items-end justify-end p-3 sm:p-6"
           >
-            <span className="flex size-16 items-center justify-center rounded-full bg-ink text-white group-hover:bg-[color-mix(in_srgb,var(--color-ink),black_20%)] sm:size-20">
-              <Icon path={PLAY} className="size-7 translate-x-0.5 sm:size-9" />
+            <span className="flex size-12 items-center justify-center rounded-full bg-ink text-white group-hover:bg-[color-mix(in_srgb,var(--color-ink),black_20%)] sm:size-16">
+              <Icon path={PLAY} className="size-5 translate-x-0.5 sm:size-7" />
             </span>
           </button>
         )}
       </div>
 
       {started && (
-        <div className="flex justify-center gap-4 py-3">
+        <div className="flex justify-end gap-4 px-4 py-3">
           <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={round}>
             <Icon path={playing ? PAUSE : PLAY} />
           </button>

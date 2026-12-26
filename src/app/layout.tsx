@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import FormoraEmbeds from "@/components/formora-embeds";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* Browser extensions such as ColorZilla add attributes to body before React loads. */}
       <body className="bg-cream font-sans text-ink" suppressHydrationWarning>
         {children}
+        <FormoraEmbeds />
       </body>
     </html>
   );

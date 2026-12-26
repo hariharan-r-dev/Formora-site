@@ -28,21 +28,3 @@ html {
     scroll-behavior: auto;
   }
 }
-
-/* The waitlist panel slides in from the right. The page behind it stays still. */
-.waitlist-panel[open] {
-  animation: waitlist-in 0.25s ease-out;
-}
-@keyframes waitlist-in {
-  from {
-    transform: translateX(100%);
-  }
-}
-html:has(.waitlist-panel[open]) {
-  overflow: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .waitlist-panel[open] {
-    animation: none;
-  }
-}
