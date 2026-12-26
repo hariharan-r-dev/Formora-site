@@ -1,51 +1,85 @@
+import {
+  AlignLeftIcon,
+  CalendarIcon,
+  ChartNoAxesColumnIcon,
+  CircleCheckIcon,
+  CircleDotIcon,
+  ClockIcon,
+  FileTextIcon,
+  GaugeIcon,
+  HashIcon,
+  LayersIcon,
+  LinkIcon,
+  ListOrderedIcon,
+  MailIcon,
+  MapPinIcon,
+  MinusIcon,
+  PaperclipIcon,
+  PenLineIcon,
+  PhoneIcon,
+  SlidersHorizontalIcon,
+  SquareCheckIcon,
+  StarIcon,
+  Table2Icon,
+  ToggleLeftIcon,
+  UserIcon,
+  VideoIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { Paint, Results } from "@/components/doodles";
 import ThemePreview from "@/components/theme-preview";
 import { Check, outline } from "@/components/site-chrome";
 import Waitlist from "@/components/waitlist";
 
-// The 25 kinds of question and screen in the app. Payment is left out: it is not built.
-const questionTypes = [
+// The app's own colours for each kind of block.
+const contact = "bg-orange-200";
+const text = "bg-sky-200";
+const choice = "bg-indigo-200";
+const layout = "bg-stone-200";
+const rating = "bg-lime-200";
+const advanced = "bg-teal-200";
+
+// The 25 kinds of question and screen in the app, with the icons of its "Add a block" window
+// (components/builder/block-picker.tsx in the app). Payment is left out: it is not built.
+const questionTypes: { group: string; items: [LucideIcon, string, string][] }[] = [
   {
     group: "Details",
-    tint: "bg-sky/40",
     items: [
-      ["Aa", "Short text"],
-      ["¶", "Long text"],
-      ["@", "Email"],
-      ["☎", "Phone number"],
-      ["#", "Number"],
-      ["31", "Date"],
-      ["↗", "Website URL"],
-      ["⌂", "Address"],
-      ["ID", "Contact info"],
+      [MinusIcon, "Short text", text],
+      [AlignLeftIcon, "Long text", text],
+      [MailIcon, "Email", contact],
+      [PhoneIcon, "Phone number", contact],
+      [HashIcon, "Number", text],
+      [CalendarIcon, "Date", text],
+      [LinkIcon, "Website URL", contact],
+      [MapPinIcon, "Address", contact],
+      [UserIcon, "Contact info", contact],
     ],
   },
   {
     group: "Choices and ratings",
-    tint: "bg-ink/10",
     items: [
-      ["◉", "Single select"],
-      ["☑", "Multi select"],
-      ["▾", "Dropdown list"],
-      ["Y/N", "Yes / No"],
-      ["↕", "Ranking"],
-      ["▦", "Matrix"],
-      ["★", "Star rating"],
-      ["↔", "Opinion scale"],
-      ["0-10", "NPS"],
-      ["⊸", "Slider"],
+      [CircleDotIcon, "Single select", choice],
+      [SquareCheckIcon, "Multi select", choice],
+      [CircleCheckIcon, "Dropdown list", choice],
+      [ToggleLeftIcon, "Yes / No", choice],
+      [ListOrderedIcon, "Ranking", choice],
+      [Table2Icon, "Matrix", choice],
+      [StarIcon, "Star rating", rating],
+      [ChartNoAxesColumnIcon, "Opinion scale", rating],
+      [GaugeIcon, "NPS", rating],
+      [SlidersHorizontalIcon, "Slider", rating],
     ],
   },
   {
     group: "More",
-    tint: "bg-accent/15",
     items: [
-      ["↑", "File upload"],
-      ["✎", "Signature"],
-      ["◷", "Scheduler"],
-      ["▷", "Video and audio"],
-      ["≡", "Multi-question page"],
-      ["“”", "Statement"],
+      [PaperclipIcon, "File upload", advanced],
+      [PenLineIcon, "Signature", advanced],
+      [ClockIcon, "Scheduler", advanced],
+      [VideoIcon, "Video and audio", text],
+      [LayersIcon, "Multi-question page", layout],
+      [FileTextIcon, "Statement", layout],
     ],
   },
 ];
@@ -103,13 +137,13 @@ export default function FeatureSections() {
             <div key={column.group}>
               <p className="text-sm font-semibold text-soft">{column.group}</p>
               <ul className="mt-4 space-y-3">
-                {column.items.map(([icon, name]) => (
+                {column.items.map(([Icon, name, tint]) => (
                   <li key={name} className="flex items-center gap-3 text-sm">
                     <span
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ${column.tint}`}
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${tint}`}
                       aria-hidden="true"
                     >
-                      {icon}
+                      <Icon className="size-4.5" />
                     </span>
                     {name}
                   </li>

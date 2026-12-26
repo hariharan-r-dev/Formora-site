@@ -6,8 +6,10 @@ const blue = "var(--color-accent)";
 
 type Props = { className: string };
 
-function Person({ id, width, height, className, children }: Props & {
+function Person({ id, width, height, className, children, show = "hidden lg:block" }: Props & {
   id: string;
+  /** The screen widths it is drawn on. */
+  show?: string;
   width: number;
   height: number;
   children: React.ReactNode;
@@ -17,7 +19,7 @@ function Person({ id, width, height, className, children }: Props & {
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      className={`pointer-events-none absolute hidden lg:block ${className}`}
+      className={`pointer-events-none absolute ${show} ${className}`}
       fill="none"
       stroke={black}
       strokeWidth="3.4"
@@ -109,6 +111,33 @@ export function ThrowingPerson({ className }: Props) {
       <path d="M68 80c16-7 32-20 46-39M73 94c20-8 37-26 50-48" />
       <path d="M114 41c0-11 4-17 7-12 3-10 10-7 6 3 8-7 12-1 3 8 8-2 8 6-7 6" />
       <Head x={56} y={52} />
+    </Person>
+  );
+}
+
+// Jumps for joy, a star in one hand and a ticked form in the other. For phones. The floor is at y=206.
+export function CheeringPerson({ className }: Props) {
+  return (
+    <Person id="crayon-cheer" width={220} height={212} show="block sm:hidden" className={className}>
+      <path d="M86 92c-7 16-9 36-3 52 11 4 23 4 32-1 5-17 3-36-7-51-7 4-15 4-22 0z" fill="#ffffff" />
+      <path d="M118 104c5 12 5 24 1 36" stroke={blue} strokeWidth="6" />
+      {/* One leg down, one kicked back up. */}
+      <path d="M90 146c-4 18-7 34-8 51M106 146c8 14 20 22 34 22" />
+      <path d="M82 197c-9 0-13 8-3 8l13-2M140 168c4-8 12-5 9 4" />
+      <path d="M74 209c8 1 16-1 22-3M128 180c6 1 14-1 19-4" stroke={blue} strokeWidth="5" />
+      {/* The star, held high. */}
+      <path d="M87 100c-16-8-27-24-31-43" />
+      <path d="M50 12l7 14 15 2-11 10 3 15-14-8-13 8 3-15-11-10 15-2z" fill="#ffffff" />
+      <path d="M56 57c-9 0-12-10-4-11 7-1 10 7 4 11" />
+      {/* The form, ticked off. */}
+      <path d="M113 100c17-2 30-10 38-22" />
+      <path d="M140 22c18-3 34-2 49 1 3 18 3 37 0 55-17 3-33 3-49 0-3-18-3-37 0-56z" fill="#ffffff" />
+      <path d="M150 37l4 4 7-8M169 38h11M150 53l4 4 7-8M169 54h11" />
+      <path d="M151 67h28" stroke={blue} strokeWidth="5" />
+      <path d="M146 79c1-9 13-8 11 1" />
+      {/* Bits of joy. */}
+      <path d="M22 84l11 5M24 126l12-3M188 104l12-5M180 140l10 7" stroke={blue} strokeWidth="5" />
+      <Head x={100} y={66} />
     </Person>
   );
 }

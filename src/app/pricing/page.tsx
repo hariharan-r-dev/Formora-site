@@ -247,7 +247,8 @@ export default function Pricing() {
             <p className="mt-4 text-center text-soft">
               Compare Free and Pro. Items marked coming soon are planned and not built yet.
             </p>
-            <div className="mt-10 overflow-x-auto">
+            {/* "relative" keeps the screen-reader words inside the scroll box, or they widen the page. */}
+            <div className="relative mt-10 overflow-x-auto">
               <table className="w-full min-w-170 text-left text-sm">
                 <thead>
                   <tr className="border-b-2 border-ink">

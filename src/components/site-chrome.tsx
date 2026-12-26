@@ -89,6 +89,7 @@ export function SiteFooter() {
         </nav>
         <p className="text-sm text-soft">&copy; 2026 Formora</p>
       </div>
+      <Waitlist sideTab />
     </footer>
   );
 }

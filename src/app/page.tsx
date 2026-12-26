@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DemoVideo from "@/components/demo-video";
+import { CheeringPerson } from "@/components/doodle-people";
 import { Chat, Endless, FormFill, Mail, Plane, Scale, Signing, Underline } from "@/components/doodles";
 import FeatureSections from "@/components/feature-sections";
 import ShareTabs from "@/components/share-tabs";
@@ -36,7 +37,7 @@ export default function Home() {
         <div className="rounded-4xl bg-sky lg:min-h-150">
           <SiteHeader />
 
-          <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-24 lg:pt-8">
+          <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-44 lg:pt-8 lg:pb-24">
             <Plane className="top-[12%] left-[41%]" />
             <Chat className="top-[2%] right-[5%]" />
             <FormFill className="right-0 bottom-[10%] scale-75 rotate-6 [--doodle-paper:var(--color-sky)]" />
@@ -150,9 +151,14 @@ export default function Home() {
               soon.
             </p>
 
+            {/* Phones get a doodle in place of the example answers. */}
+            <div className="relative mt-6 h-58 sm:hidden">
+              <CheeringPerson className="bottom-3 left-1/2 -translate-x-1/2" />
+            </div>
+
             {/* Example answers rising out of the panel. Decoration only. */}
             <div
-              className="mx-auto mt-12 grid max-w-4xl translate-y-4 items-end gap-4 text-left sm:grid-cols-3"
+              className="mx-auto mt-12 hidden max-w-4xl translate-y-4 items-end gap-4 text-left sm:grid sm:grid-cols-3"
               aria-hidden="true"
             >
               <div className="-rotate-3 rounded-t-3xl bg-white p-6 pb-10">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DotLoader from "@/components/dot-loader";
 
 // The "Formora waitlist" form in the app. Entries show in its Results tab.
@@ -8,13 +8,41 @@ const FORM_URL = "https://formorahq.vercel.app/f/ab9c26ff-478d-4912-ad64-0b72a40
 
 const primaryInk = "bg-ink text-white hover:bg-[color-mix(in_srgb,var(--color-ink),black_20%)]";
 
-// "Join waitlist": a button, or an email box with the button. Either slides the form in from
-// the right, with the typed email already filled in.
-export default function Waitlist({ field = false, className }: { field?: boolean; className?: string }) {
+type Props = { field?: boolean; sideTab?: boolean; className?: string };
+
+// "Join waitlist": a button, an email box with the button, or one that floats: a tab on the
+// right edge (a corner button on phones). Each slides the form in from the right, with the
+// typed email already filled in. The floating one shows once the blue panel at the top has been
+// scrolled past, and only while no other "Join waitlist" is on screen.
+export default function Waitlist({ field = false, sideTab = false, className }: Props) {
+  const [floating, setFloating] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
   const [email, setEmail] = useState("");
   // Set while the panel is open, so the form only loads when asked for.
   const [src, setSrc] = useState("");
+
+  useEffect(() => {
+    if (!sideTab) return;
+    // On every page the blue panel is what comes before <main>.
+    const top = document.querySelector("main")?.previousElementSibling;
+    if (!top) return;
+    const onScreen = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
+    };
+    const check = () =>
+      setFloating(
+        top.getBoundingClientRect().bottom < 80 &&
+          ![...document.querySelectorAll("[data-waitlist]")].some(onScreen),
+      );
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [sideTab]);
 
   function open() {
     setSrc(email ? `${FORM_URL}?${new URLSearchParams({ "contact.email": email })}` : FORM_URL);
@@ -23,8 +51,17 @@ export default function Waitlist({ field = false, className }: { field?: boolean
 
   return (
     <>
-      {field ? (
+      {sideTab ? (
+        <button
+          type="button"
+          onClick={open}
+          className={`fixed right-4 bottom-4 z-40 cursor-pointer rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition-[translate,visibility] duration-300 motion-reduce:transition-none md:top-1/2 md:right-0 md:bottom-auto md:-translate-y-1/2 md:rounded-none md:rounded-l-xl md:px-2.5 md:py-4 md:shadow-none md:[writing-mode:vertical-rl] ${primaryInk} ${floating ? "" : "invisible translate-y-24 md:translate-x-full"}`}
+        >
+          Join waitlist
+        </button>
+      ) : field ? (
         <form
+          data-waitlist
           onSubmit={(event) => {
             event.preventDefault();
             open();
@@ -46,7 +83,7 @@ export default function Waitlist({ field = false, className }: { field?: boolean
           </button>
         </form>
       ) : (
-        <button type="button" onClick={open} className={`cursor-pointer ${className ?? ""}`}>
+        <button type="button" data-waitlist onClick={open} className={`cursor-pointer ${className ?? ""}`}>
           Join waitlist
         </button>
       )}

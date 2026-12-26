@@ -17,6 +17,10 @@ const PLAY = "M7 4v16l13-8z";
 const PAUSE = "M6 4h4v16H6zM14 4h4v16h-4z";
 const REPLAY = "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z";
 
+// The video opens with a title card that looks like the poster, so playing from 0 seems stuck.
+// Start just after it (INTRO in demo/make_video.py).
+const START = 2.7;
+
 // Built by demo/make_video.py. It has captions and no sound, and only loads when played.
 export default function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -26,6 +30,7 @@ export default function DemoVideo() {
   function toggle() {
     const v = video.current;
     if (!v) return;
+    if (!started || v.ended) v.currentTime = START;
     if (v.paused) v.play().catch(() => setPlaying(false));
     else v.pause();
   }
@@ -33,7 +38,7 @@ export default function DemoVideo() {
   function replay() {
     const v = video.current;
     if (!v) return;
-    v.currentTime = 0;
+    v.currentTime = START;
     v.play().catch(() => setPlaying(false));
   }
 
@@ -56,12 +61,14 @@ export default function DemoVideo() {
           aria-label="How to make a form in Formora: start from a template, add questions, pick a theme, share it and read the answers."
           className="block aspect-video w-full cursor-pointer"
         />
+        {/* On phones the button sits in the middle, over a plain cover: the poster's words are
+            too small to read there, and the button would cross them. */}
         {!started && (
           <button
             type="button"
             onClick={toggle}
             aria-label="Play the demo video"
-            className="group absolute inset-0 flex cursor-pointer items-end justify-center pb-[6%]"
+            className="group absolute inset-0 flex cursor-pointer items-center justify-center bg-sky sm:items-end sm:bg-transparent sm:pb-[6%]"
           >
             <span className="flex size-16 items-center justify-center rounded-full bg-ink text-white group-hover:bg-[color-mix(in_srgb,var(--color-ink),black_20%)] sm:size-20">
               <Icon path={PLAY} className="size-7 translate-x-0.5 sm:size-9" />
