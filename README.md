@@ -2,6 +2,8 @@
 
 The marketing site for Formora, a form builder that asks one question at a time. It is separate from the Formora app (https://formorahq.vercel.app).
 
+Live at https://formora-site.vercel.app, deployed from `main`. It collects a waitlist through a Formora form, using the app's own side tab and slider embeds.
+
 Next.js 16, React 19, TypeScript, Tailwind CSS 4 and the Geist font.
 
 ## Run
@@ -18,6 +20,8 @@ npm run build    # needs internet, for the Geist font
 
 - `/` home page: `src/app/page.tsx`
 - `/pricing` Free and Pro plans: `src/app/pricing/page.tsx`
+- `/faq`, `/privacy`, `/terms`: text in `site-pages/`
+- Waitlist: `src/components/waitlist.tsx` and `formora-embeds.tsx`
 - Shared header and footer: `src/components/site-chrome.tsx`
 
 Read `AGENTS.md` before writing code: this Next.js version differs from older ones.

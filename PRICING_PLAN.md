@@ -74,8 +74,10 @@ Youform's $89 plan sells email and SMS verification, an activity log and extra s
 | Plan | Monthly | Yearly (per month) | Compared with |
 | --- | --- | --- | --- |
 | Free | $0 | $0 | Same as Youform and Tally |
-| Pro | **$19** | **$15** (suggested) | Fillout $19, Youform and Tally $29 |
+| Pro | **$15** | none shown | Fillout $19, Youform and Tally $29 |
 | India | about ₹499 | about ₹399 | Formpey ₹499 |
+
+**Decided 26 December 2026: $15 a month, not on sale.** The waitlist form asks whether people would pay it. The notes below were written for $19.
 
 Confirm with 5 to 10 conversations. $9 was too low, since payment fees (4% + 40¢, plus 1.5% internationally, at Dodo Payments) would take about 10% of it. At $19, Pro matches Fillout and is about a third below Youform and Tally, so lead with design and Mumbai hosting, not price alone.
 
@@ -110,7 +112,7 @@ Claims the brief forbids stay forbidden: no "free forever", no "secure" or "comp
 2. **File limit stays at 4 MB** on both plans.
 3. **Custom domain and unlimited video: coming soon** (not built). The site labels them so.
 4. **Email on each new response: build before launch.** Listed as coming soon on both plans.
-5. **Pro price: $19 a month** (was a $15 test). The yearly price of **$15 a month ($180)** is my suggestion, about 80% of monthly. Youform gives about 69%. Not yet confirmed.
+5. **Pro price: $15 a month** (26 December 2026; it replaced $19). No yearly price is shown.
 
 6. **Open:** saving answers after every question (unfinished responses) is built. Youform charges for it. Free or Pro? Also built and free on the site today: redirect at the end, hidden fields, popup, slider and email embeds (Youform charges for redirect).
 7. **Wording:** the site says "unlimited responses" only. The brief supports no "unlimited forms", so that claim was removed. Video is "higher allowance", not "unlimited".
@@ -118,7 +120,7 @@ Claims the brief forbids stay forbidden: no "free forever", no "secure" or "comp
 **Consequences**
 
 - The app currently lets everyone switch off the badge and see drop-off. It must gate both behind Pro, or Free users keep them. Don't sell Pro until it does.
-- Payments need a Pro checkout. Use Dodo Payments as planned. Fees at $19: about $1.4 on an international card (4% + 1.5% + 40¢), excluding the subscription surcharge.
+- Payments need a Pro checkout. Use Dodo Payments as planned. Fees at $15: about $1.2 on an international card (4% + 1.5% + 40¢), excluding the subscription surcharge.
 - Larger storage and unlimited video need a Pro storage limit and a free monthly video allowance. Both limits are still to be set from costs.
 
 ## 8. After the decisions

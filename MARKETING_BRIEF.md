@@ -11,7 +11,7 @@ It covers what Formora is, what can be said about it, and how it looks. Parts ma
 | **What it is** | A web app for building forms that ask one question at a time, or grouped into pages, and for collecting and reading the answers. |
 | **Address** | <https://formorahq.vercel.app> |
 | **Stage** | Working first version. No outside users yet. |
-| **Price** | Free plan with unlimited responses, no card needed. Pro is **coming soon** at a planned $19 a month ($15 a month billed yearly), not on sale yet. Say "free plan", never "free forever". Details in [PRICING_PLAN.md](PRICING_PLAN.md). |
+| **Price** | Free plan with unlimited responses. Pro is **coming soon** at a planned **$15 a month**, not on sale. The site collects a waitlist. Say "free plan", never "free forever". Details in [PRICING_PLAN.md](PRICING_PLAN.md). |
 | **Data** | Database hosted in Mumbai, India. |
 
 ## 2. Who it's for (Proposal)

@@ -18,7 +18,7 @@ Prices are per month unless stated.
 
 | Tool | Free plan | Paid from | Good at | Weak point |
 |---|---|---|---|---|
-| **Formora (ours)** | Free plan, unlimited responses | Pro planned at $19 ($15 yearly), coming soon, not on sale | One question at a time, logic, scoring, video, drop-off stats | No users yet; no email notifications or payments; Google Sheets is the only integration |
+| **Formora (ours)** | Free plan, unlimited responses | Pro planned at $15, coming soon, not on sale | One question at a time, logic, scoring, video, drop-off stats | No users yet; no email notifications or payments; Google Sheets is the only integration |
 | Youform | Unlimited responses, 1 user | $29 ($20 yearly) | Generous free plan, many integrations | Payments, branding removal, own domain are paid |
 | Typeform | 10 responses | $39 (100 responses) | Polished design | Expensive, low limits |
 | Google Forms | Free | Not stated | Simple, Google Sheets | Plain look; uploads need Google sign-in |

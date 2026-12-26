@@ -11,7 +11,7 @@ Drafted from MARKETING_BRIEF.md. **(Proposal)** marks what the owner has not dec
 **Product category:** Online form builder.
 **Product type:** Web app (SaaS), at https://formorahq.vercel.app
 **Stage:** Working first version with no outside users.
-**Business model:** Free plan with unlimited responses, and a Pro plan coming soon at $19 a month ($15 a month billed yearly), not on sale (owner's decision, 2026-12-25). Pro removes the Formora badge, adds drop-off per question and more storage, with an own domain and a higher video allowance planned. Email on each new response is to be built before launch. File uploads stay at 4 MB each, with a storage limit per account. Details in `PRICING_PLAN.md`.
+**Business model:** Free plan with unlimited responses, and a Pro plan coming soon at $15 a month, not on sale (owner's decision, 2026-12-26). The main action is joining the waitlist, to find people ready to pay. Pro removes the Formora badge, adds drop-off per question and more storage, with an own domain and a higher video allowance planned. Email on each new response is to be built before launch. File uploads stay at 4 MB each, with a storage limit per account. Details in `PRICING_PLAN.md`.
 
 ## Target Audience
 **Target users:** Startups, freelancers and colleges (owner's decision, 2026-12-20).
@@ -85,6 +85,7 @@ Plain, friendly and direct. Short sentences. Write it "Formora". Colours, type a
 |------|----------|----------|------------|--------|
 
 ## Changelog
+- v6 (2026-12-26): Pro is $15 a month, not on sale. The main action is now "Join waitlist"; sign-in is off the site.
 - v5 (2026-12-25): Owner set a free plan with unlimited responses and a coming-soon Pro plan at $19 a month. Site says "unlimited responses" only, not "unlimited forms". Problems and Switching Dynamics still describe the earlier audience.
 - v4 (2026-12-20): Owner widened the audience to startups, freelancers and colleges. Problems and Switching Dynamics still describe the earlier audience.
 - v3 (2026-12-20): Owner retargeted to interview screening; pricing to be decided later. Problems and Switching Dynamics still describe the earlier audience.

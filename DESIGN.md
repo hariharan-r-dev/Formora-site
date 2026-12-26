@@ -1,6 +1,6 @@
 # Formora site design
 
-Colours and shapes follow the look of mailcoach.app (viewed 20 December 2026). Font, wording and content are Formora's own. This replaces the colour proposal in MARKETING_BRIEF.md for the marketing site only. Updated 25 December 2026.
+Colours and shapes follow the look of mailcoach.app (viewed 20 December 2026). Font, wording and content are Formora's own. This replaces the colour proposal in MARKETING_BRIEF.md for the marketing site only. Updated 26 December 2026.
 
 ## Colours
 
@@ -26,7 +26,7 @@ Geist. Headings are semibold with tight letter spacing.
 | --- | --- |
 | Hero headline | 72px from 640px width up, 48px below |
 | Section headings | 36px, 48px from 640px width up |
-| Header menu links and "Log in" | 16px, medium |
+| Header menu links | 16px, medium |
 | Header logo | 20px, semibold |
 | Buttons | 14px, semibold |
 
@@ -34,7 +34,7 @@ Geist. Headings are semibold with tight letter spacing.
 
 - Buttons are pills. Filled buttons darken 20% on hover (ink mixed with black).
 - The hero panel has 32px corners. Other large panels and cards have 24px corners.
-- The header's white menu bar is a 44px-tall pill. Menu links turn the `hover` colour; "Log in" underlines.
+- The header's white menu bar is a 44px-tall pill. Menu links turn the `hover` colour. Below 768px a menu icon replaces the bar.
 - The header sits 48px in from the edges of the hero panel on desktop. Hero text stays in a centred 1152px column.
 - Both page heroes have a 600px minimum height from 1024px width up.
 - Sections are spaced about 56 to 80px apart.
@@ -46,11 +46,11 @@ Geist. Headings are semibold with tight letter spacing.
 
 **Home**
 
-1. Header with a white navigation bar
-2. Hero panel: headline left, text right, the white statement card overlapping the bottom edge
+1. Header with a white navigation bar (menu icon on phones) and "Join waitlist"
+2. Hero panel: headline left, text and an email box right, the white statement card overlapping the bottom edge
 3. "See how easy it is" demo video with a play button, then a centred heading and three rows: a grid of question types, a clickable theme preview, and an example results panel
 4. "Share it anywhere" tabs: text on the left, an example window on the right
-5. "Unlimited responses, free to start" sky panel: centred heading and buttons, three example answer cards rising from the bottom
+5. "Unlimited responses, free to start" sky panel: centred heading and buttons, three example answer cards rising from the bottom (a cheering drawing on phones)
 6. Footer
 
 **Pricing**

@@ -12,13 +12,22 @@ Then wait for my task, and update SESSION_HANDOFF.md when we finish.
 
 ## Where things stand
 
-A marketing site (home, `/pricing`, `/faq`, `/privacy` and `/terms`), built and running locally. **Not deployed.** Pushed to https://github.com/hariharan-r-dev/Formora-site.git (branch `main`) on 23 December 2026, as five commits: scaffold, marketing docs and skills, landing page, and two handoff notes. Later changes need a new commit and push.
+**Live at https://formora-site.vercel.app**, deployed by Vercel from `main` of https://github.com/hariharan-r-dev/Formora-site.git.
 
-- Stack: Next.js 16.5.3, React 19, TypeScript, Tailwind CSS 4, Geist font
+**What it is for now:** approaching clients and collecting people ready to pay. Money paid up front would go to a domain, hosting and storage. So there is no sign-in: every main button says **Join waitlist**, and Pro is **$15 a month, not on sale**.
+
+- Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Geist font
 - Run: `npm run dev`. It uses http://localhost:3000, or 3001 when the app is already running on 3000
-- Check: on 26 December 2026, after the last change, `npm run lint`, `npx tsc --noEmit` and `npm run build` passed.
-- **Pushed (26 December 2026):** everything is on `main`, merged from the branch `site-pages-and-drawings`. The site is still not deployed.
+- Type check and lint passed before the last push (26 December). The live site was then checked at 390px and 1280px: side tab hidden at the top and shown after scrolling, "Join waitlist" opens the form, no page errors.
 - Read `AGENTS.md` before writing code: this Next.js version differs from older ones.
+- **Phone on the same Wi-Fi:** open `http://<computer's address>:3001`. `next.config.ts` allows `192.168.*.*`, and Windows needs a firewall rule for the port (one named "Formora dev 3001" was added; remove it with `Remove-NetFirewallRule -DisplayName "Formora dev 3001"`).
+
+## The waitlist
+
+- The form is **Formora waitlist** in the app: https://formorahq.vercel.app/f/ab9c26ff-478d-4912-ad64-0b72a40d5b58. It asks name, email, company name (optional), what they would use forms for, and whether they would pay $15 a month.
+- Entries are in the app under **Formora waitlist → Results**. No email is sent when someone joins.
+- `src/components/waitlist.tsx`: the button, or the email box, which fills the email into the form. Change the form's address here.
+- `src/components/formora-embeds.tsx`: loads the app's `embed.js` for a **side tab** (right edge, shows after 400px of scrolling) and a **slider** for every element with the class `formora-open`. Both are options on the app's Share page. A change to the app's `public/embed.js` changes this site, so deploy the app first and check here.
 
 ## Files
 
@@ -30,10 +39,12 @@ A marketing site (home, `/pricing`, `/faq`, `/privacy` and `/terms`), built and 
 | `site-pages/` | FAQ, privacy policy and terms text. Edit these to change the pages |
 | `src/components/markdown.tsx`, `doc-page.tsx` | Read the Markdown and frame those three pages |
 | `src/components/site-chrome.tsx` | Shared header, footer, `APP_URL`, button styles and the tick icon |
+| `src/components/mobile-menu.tsx` | The menu icon on phones: Why Formora, Price, FAQ |
+| `src/components/waitlist.tsx`, `formora-embeds.tsx` | The waitlist button, email box, side tab and slider (see The waitlist) |
 | `src/components/feature-sections.tsx` | Question types, theme and results blocks |
 | `src/components/theme-preview.tsx` | Clickable theme preview (client component) |
 | `src/components/share-tabs.tsx` | "Share it anywhere" tabs (client component) |
-| `src/components/demo-video.tsx` | Video player with play, pause and replay only (client component) |
+| `src/components/demo-video.tsx` | Video player with play, pause and replay only. Starts at 2.7s; play button bottom right |
 | `src/components/doodles.tsx` | Small drawings of what the app does, plus the underline and paper plane |
 | `src/components/sitting-person.tsx`, `reaching-person.tsx`, `doodle-people.tsx` | Hand-drawn people |
 | `src/components/rating-demo.tsx` | Old star rating example. Not used now |
@@ -52,27 +63,25 @@ A marketing site (home, `/pricing`, `/faq`, `/privacy` and `/terms`), built and 
 
 **Home**
 
-1. Header: Formora, a white menu bar (Why Formora, Price), Log in, Create a form
-2. Hero: "Startups, build on Formora", text on the right, "Create your first form" and "Free plan, no card needed"
-3. White statement card overlapping the hero: "Forms that feel like a conversation. One question, then the next."
+1. Header: logo, a white menu bar (Why Formora, Price) from 768px, a menu icon below that, and **Join waitlist**
+2. Hero: "Everyone, ask with Formora", with an email box and **Join waitlist** under the text
+3. White statement card overlapping the hero
 4. "See how easy it is": the demo video
-5. "Everything you need to ask and follow up": question types grid, theme preview, example results panel. Layout ideas from youform.com
-6. "Share it anywhere" tabs: Website embed, Popup, Email embed, Share a link, QR code, Own domain (coming soon)
-7. "Unlimited responses, free to start" sky panel: two buttons and three example answer cards
+5. Question types grid (the app's icons), theme preview, example results panel
+6. "Share it anywhere" tabs
+7. "Unlimited responses, free to start" sky panel. Phones show a cheering drawing in place of the example answer cards
 8. Footer
 
 The "What you can collect" section and the "Uses" menu link are commented out.
 
-**Pricing (`/pricing`):** hero "Start free. Pay when you grow.", Free card ($0) and Pro card ($19 a month, $15 a month billed yearly, "Coming soon", disabled button), Free vs Pro table, six FAQ items, dark call to action, footer.
+**Pricing (`/pricing`):** hero with the email box, Free ($0) and Pro ($15 a month, coming soon) cards, Free vs Pro table, questions, dark call to action, footer. Its buttons join the waitlist.
 
-**FAQ, Privacy, Terms:** linked from the footer. The name, address, contact email, date and court city are filled in. The 30 days to reply and to delete an account are confirmed. The contact address is hariharanr.office@gmail.com. The Pricing page has its own short FAQ, so change both when an answer changes.
-
-"Log in" and "Create a form" both go to https://formorahq.vercel.app.
+**FAQ, Privacy, Terms:** linked from the footer, built from `site-pages/`. The privacy policy has a section on the waitlist. The contact address is harishrajkumar2003@gmail.com. The Pricing page has its own short FAQ, so change both when an answer changes.
 
 ## Header and hero details (25 December 2026)
 
-- Header text is 16px for the menu links and "Log in", 20px for the logo, 14px for the "Create a form" button. The white menu bar is 44px tall.
-- Menu links turn `#3461d6` on hover (token `--color-hover`). "Log in" underlines. Filled buttons darken 20% on hover.
+- Header text is 16px for the menu links, 20px for the logo, 14px for the "Join waitlist" button. The white menu bar is 44px tall.
+- Menu links turn `#3461d6` on hover (token `--color-hover`). Filled buttons darken 20% on hover.
 - The header sits 48px in from the edges of the blue box on desktop. The hero text stays in a centred 1152px column.
 - Hero headline is 72px from 640px width up (48px below), three lines, left aligned. Both heroes have a 600px minimum height from 1024px width up. Section spacing is about 56 to 80px.
 - Home page checked on 26 December 2026 with a desktop screenshot (1366px). Phone width and `/pricing` not yet checked.
@@ -84,7 +93,7 @@ All decoration, in the same crayon style: white jumper, blue strokes, one dot ey
 | Where | Person | Shows from |
 | --- | --- | --- |
 | Statement card | Sits on the edge with a coffee, looking up | All widths |
-| "Unlimited responses" panel | Hangs from a rope tied to "Create your first form" and reaches for the button | 1280px |
+| "Unlimited responses" panel | Hangs from a rope tied to the "Join waitlist" button and reaches for it | 1280px |
 | Share section | Has just thrown the paper plane | 1024px |
 | Footer (both pages) | Lies on the top line and waves | 1024px |
 | Pricing, Pro card | Peeks over the top with a "Soon" sign | 1024px |
@@ -94,12 +103,12 @@ The doodles show what the app does (form being filled, infinity, question and an
 ## Decisions
 
 - **Free plan with unlimited responses, and a Pro plan coming soon.** See the Pricing section. The site says "unlimited responses" only, never "unlimited forms" or "free forever".
-- **Main action:** create a form.
+- **Main action:** join the waitlist (changed 26 December; it was "create a form").
 - **Audience:** startups, freelancers and colleges.
 - **Look:** follows mailcoach.app's colours, shapes and page order, with our own font and wording. Accent is blue.
 - **No invented proof:** no customer quotes, numbers or ratings.
 - **Don't claim:** payments, email or WhatsApp notifications, AI, teams, integrations other than Google Sheets, or any security or legal compliance.
-- The headline keeps its comma ("Startups, build on Formora") so it reads as an invitation while there are no outside users.
+- The headline is "Everyone, ask with Formora": it speaks to all users and keeps the comma, so it reads as an invitation.
 
 ## Done this session
 
@@ -118,7 +127,7 @@ The doodles show what the app does (form being filled, infinity, question and an
 Full plan, competitor comparison and feature split: `PRICING_PLAN.md`.
 
 - **Free:** unlimited responses, all 25 question types, logic, scoring, signatures, themes, sharing, views, starts and completion rate, CSV and Google Sheets. Files stay at 4 MB.
-- **Pro, coming soon, not on sale:** $19 a month. Yearly $15 a month ($180) is my suggestion, unconfirmed. Pro removes the Formora badge, adds drop-off per question, more storage, and later a higher video allowance and an own domain.
+- **Pro, coming soon, not on sale:** **$15 a month** (26 December; this replaced $19, and no yearly price is shown). Pro removes the Formora badge, adds drop-off per question, more storage, and later a higher video allowance and an own domain.
 - **Moved from free to Pro:** the badge switch and per-question drop-off. **The app does not enforce this yet.** It must be gated before Pro is sold.
 - **Build before launch:** email on each new response (marked coming soon on the site).
 - **Payments:** Dodo Payments as Merchant of Record. Fees from its pricing page: 4% + 40¢ for US cards, +1.5% international, 4% + 15¢ in India. The subscription surcharge is not yet checked. Razorpay and Stripe notes are from memory.
@@ -163,45 +172,35 @@ The privacy policy must be published before the site goes live with this form, b
 
 ## Next steps
 
-### Before publishing
+### Now
 
-- [ ] Check what the page promises, in the real product:
-  - Does anything cap the number of responses, such as account storage?
-  - How long can a video answer be within 4 MB?
-  - What happens when an account's storage fills up?
-  - Does the scheduler, resume upload and scoring work as an interview screening user would expect?
-- [ ] Have the privacy policy and terms checked (the pages and footer links are built)
-- [ ] Publish the Google app, or only test users can connect Google Sheets
-- [ ] Add password reset to the app
-- [ ] Choose a hosting plan that allows your use. Vercel's free plan doesn't allow commercial use
+- [ ] Join the waitlist once from a real phone and check the entry in Results
+- [ ] Show the site to clients, and read **Formora waitlist → Results** regularly
+- [ ] Note what people say about $15 a month
+
+### Before taking money
+
+- [ ] Choose a hosting plan that allows commercial use. Vercel's free plan doesn't
 - [ ] Decide the name, buy a domain and clear the trademark
-- [x] Logo and tab icon chosen: a 3x3 dot grid spelling F, in `logo.tsx` and `app/icon.svg`. The user chose the "picking" loader (`dot-loader.tsx`, behind the website embed). `brand/` holds the logo PNGs and the loader to copy into the app. Used in the app too
+- [ ] Set up payments (Dodo Payments was the plan) and have the privacy policy and terms checked
+- [ ] In the app: gate the badge switch and per-question drop-off behind Pro, and build email on each new response
+- [ ] Add password reset to the app
 
 ### Site
 
-- [ ] Change "Your first form is free" on `/pricing`: it can read as if a second form costs money
-- [ ] Check the home page and `/pricing` on a phone and at 1024px (only desktop screenshots were checked), then commit and push any fixes
-- [ ] Click-test the popup, email number links, Copy button, video buttons and theme circles
-- [ ] Re-record or edit the demo video (see Demo video)
-- [ ] Confirm the yearly Pro price ($15 a month is only a suggestion) and update the site if it changes
-- [ ] In the app: gate the badge switch and per-question drop-off behind Pro, and build email on each new response
-- [ ] Decide whether saving answers after every question is free or Pro
-- [ ] Check the 600px hero height against both pages in a browser
-- [ ] Finish the embedded form against the plan above (questions, both logic paths and endings)
-- [ ] Answer the embedded form on a real phone and check the layout and scrolling
-- [x] Run `npm run build` (passed 26 December 2026, after the drawings)
-- [x] Put the folder under git (done 23 December 2026)
-- [ ] Deploy
+- [ ] Re-record the demo video: it shows drop-off, a "Buy PRO" button, the old app header and real college and company names (see Demo video)
+- [ ] Change "Your first form is free" on `/pricing` if it is still there
+- [ ] Click-test the share tabs: popup, email number links, Copy button and theme circles
 - [ ] Add a link preview picture (1200 x 630)
 
 ### Growth
 
-- [ ] Talk to 10 people from the three audiences and note their own words in `.agents/product-marketing.md`
-- [ ] Update `MARKETING_BRIEF.md` with the new audience and the site colours (the price row is done)
-- [ ] Confirm the pricing in the Pricing section above, once hosting and storage costs are known
+- [ ] Talk to 10 people and note their own words in `.agents/product-marketing.md`
+- [ ] Update `MARKETING_BRIEF.md` with the new audience and the site colours
 
 ## Known issues
 
+- The app's own public pages (formorahq.vercel.app) still say sign up and $19. Only this site was changed.
 - The Problems and Switching Dynamics sections of the marketing context still describe the earlier audience.
 - `next-env.d.ts` is in `.gitignore`, so it isn't in the repo. `next dev` regenerates it.
 - The commits use the git identity Hariharan, harishrajkumar2003@gmail.com, which is now public on the repo.
